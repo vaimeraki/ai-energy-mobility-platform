@@ -21,9 +21,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/vaishnavij4498/ai-energy-mobility-platform"
-Repository = "https://github.com/vaishnavij4498/ai-energy-mobility-platform.git"
-Issues = "https://github.com/vaishnavij4498/ai-energy-mobility-platform/issues"
+Homepage = "https://github.com/vaimeraki/ai-energy-mobility-platform"
+Repository = "https://github.com/vaimeraki/ai-energy-mobility-platform.git"
+Issues = "https://github.com/vaimeraki/ai-energy-mobility-platform/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
