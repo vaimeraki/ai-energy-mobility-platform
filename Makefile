@@ -1,4 +1,4 @@
-.PHONY: help install setup test lint format clean docker-build docker-run docker-up docker-down minio-setup minio-status
+.PHONY: help install setup test lint format clean docker-build docker-run docker-up docker-down minio-setup minio-status ingest-rte
 
 # Default target
 help:
@@ -11,6 +11,9 @@ help:
 	@echo "  lint         Run linting checks"
 	@echo "  format       Format code with black"
 	@echo "  clean        Clean temporary files"
+	@echo ""
+	@echo "Ingestion:"
+	@echo "  ingest-rte   Pull one day of RTE eco2mix data into the raw bucket (DATE=YYYY-MM-DD optional)"
 	@echo ""
 	@echo "Docker & Infrastructure:"
 	@echo "  docker-up    Start MinIO and PostgreSQL containers"
@@ -37,17 +40,17 @@ setup:
 
 # Run tests
 test:
-	pytest tests/ -v --cov=src --cov-report=html --cov-report=term
+	pytest tests/ -v --cov=ingestion --cov-report=html --cov-report=term
 
 # Lint code
 lint:
-	flake8 src/ tests/
-	mypy src/
+	flake8 ingestion/ tests/
+	mypy ingestion/
 
 # Format code
 format:
-	black src/ tests/
-	isort src/ tests/
+	black ingestion/ tests/
+	isort ingestion/ tests/
 
 # Clean temporary files
 clean:
@@ -66,13 +69,10 @@ docker-build:
 docker-run:
 	docker run -p 8080:8080 ai-energy-mobility-platform
 
-# Development server
-dev:
-	python -m src.main
-
-# Data pipeline
-pipeline:
-	python -m src.pipelines.run_pipeline
+# Phase 1 ingestion jobs
+# Usage: make ingest-rte DATE=2026-12-16  (DATE optional, defaults to yesterday)
+ingest-rte:
+	python -m ingestion.batch.rte.ingest $(if $(DATE),--date $(DATE),)
 
 # Docker & Infrastructure commands
 docker-up:

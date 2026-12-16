@@ -6,6 +6,7 @@ black==23.10.1
 isort==5.12.0
 flake8==6.1.0
 mypy==1.7.1
+types-requests==2.31.0.10   # mypy stubs for requests (minio has no stubs - see pyproject.toml mypy override)
 pre-commit==3.6.0
 jupyter==1.0.0
 ipykernel==6.26.0

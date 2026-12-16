@@ -19,17 +19,16 @@ jobs:
       - name: Install dev dependencies
         run: pip install -r requirements-dev.txt
 
-      # src/ and tests/ don't exist yet (Phase 1 hasn't landed real code).
-      # These steps are wired up now so CI is enforced from the first line
-      # of pipeline code, instead of being bolted on later.
+      # Phase 1 landed real code under ingestion/ - these now run for real
+      # (no more "|| echo" fallback masking failures).
       - name: Lint (flake8)
-        run: flake8 src/ tests/ || echo "No src/tests yet - Phase 1 not started"
+        run: flake8 ingestion/ tests/
 
       - name: Type-check (mypy)
-        run: mypy src/ || echo "No src/ yet - Phase 1 not started"
+        run: mypy ingestion/
 
       - name: Test (pytest)
-        run: pytest tests/ -v || echo "No tests/ yet - Phase 1 not started"
+        run: pytest tests/ -v --cov=ingestion --cov-report=term-missing
 
       - name: Install Terraform
         uses: hashicorp/setup-terraform@v3
